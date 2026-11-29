@@ -9,9 +9,11 @@ RUN apk upgrade --no-cache \
 
 COPY --from=restic /usr/bin/restic /usr/bin/restic
 COPY backup.sh /usr/local/bin/backup.sh
+COPY restore-check.sh /usr/local/bin/restore-check.sh
 
-# Runs as an unprivileged user by default; each CronJob sets runAsUser to the
-# UID that owns its app's files (vaultwarden: 1000).
+# Runs as an unprivileged user by default; each backup CronJob sets runAsUser
+# to the UID that owns its app's files (vaultwarden: 1000). The restore check
+# reads no PVC and runs as this user, with command: restore-check.sh.
 USER 10001
 
 ENTRYPOINT ["/usr/local/bin/backup.sh"]
