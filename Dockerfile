@@ -2,7 +2,7 @@
 # Renovate tracks both FROM lines.
 FROM restic/restic:0.20.0 AS restic
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 RUN apk upgrade --no-cache \
  && apk add --no-cache ca-certificates curl sqlite tar tzdata
